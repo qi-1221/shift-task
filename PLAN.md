@@ -46,7 +46,7 @@ How we work on this hand-in:
     writes a table and PNG to `results/smoke/`.
   - Optional, only if time is left: skip models that already exist (never smoke ones); record the
     git commit in result files.
-- [ ] **5. Full runs** (I start these)
+- [x] **5. Full runs** (I start these)
   - `uv run shift-task`: 9 runs (3 variants × seeds 0–2) at 50,000 steps.
   - Target: every `full` seed's mean evaluation return is above −250. If not: stop and ask.
 - [ ] **6. README**
