@@ -5,13 +5,17 @@ How we work on this hand-in:
 - One step per request. A step is done when every check under it passes (as a pytest test
   wherever it can be one) and, if the step has one, its smoke test runs. Then tick its box,
   stop, and tell me how to check it.
-- After each step, append an entry to `docs/agents-log.md` in its format: fill in "Asked",
-  "Got" and "Where it was wrong ⚠" (corrections, failed tests, reverted changes; mark unsure
-  cases "?", write "nothing" if nothing went wrong). Leave "How I noticed" and "Kept/changed"
-  for me.
+- After each step, draft an entry for `docs/agents-log.md` and show it to me before saving.
+  At most 6 lines, using only what happened in the session:
+  - **Asked:** my prompts, quoted exactly.
+  - **Got:** what the agent did and claimed, with file names.
+  - **Kept/changed:** what I accepted, corrected or undid.
+  - Only if the agent was wrong (I corrected it, a test failed, or something didn't match the
+    files): add ⚠ to the heading and a **How I noticed** line.
+  - If you don't know my reason for something, ask instead of guessing.
 
 ## Steps
-- [ ] **1. Observation wrappers** (`src/shift_task/wrappers.py`)
+- [x] **1. Observation wrappers** (`src/shift_task/wrappers.py`)
   - `no_vel`: observation is `[cos θ, sin θ]`, shape (2,), and equals the first two entries of the
     unwrapped observation.
   - `stack`: observation shape is (2, 2); the frame count is a named constant with its one-line

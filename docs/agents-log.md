@@ -29,3 +29,8 @@ entries for hand-in, with at least one where the agent was wrong (marked ⚠).
 - **How I noticed:** I caught it myself, not you: `uv lock --dry-run` still reported "Lockfile changes detected" after the `pyproject.toml` edit, and a grep of `uv.lock` showed the `requires-python` difference.
 - **Kept/changed:** You picked option C and accepted the re-lock (`requires-python = "==3.12.*"` in `uv.lock`).
 
+## 4. Step 1: observation wrappers (Claude Code)
+- **Asked:** "Do step 1 of the PLAN.md. Show me the brief plan beofr editing.", then "go ahead, add monitor_file later", then "what are the extars and why id you add them", then "go with your recommendatiob but dont need the ENV_ID".
+- **Got:** A plan for review, then `src/shift_task/wrappers.py` (`FRAME_STACK = 2` with its reason, `no_vel` via `TransformObservation`, `make_env(variant)` with `Monitor`, `ValueError` for unknown variants) and `tests/test_wrappers.py`. All 7 tests passed. It also added extras the plan didn't ask for: `VARIANTS`, `ENV_ID`, an `angle()` helper in `src/` and `test_wrap_range`. When asked, it explained each one and recommended keeping `VARIANTS` and `test_wrap_range` and moving `angle()` into the tests. It ticked step 1 in `PLAN.md`.
+- **Kept/changed:** I put `monitor_file` off to step 2, kept `VARIANTS` and `test_wrap_range`, moved `angle()` to `tests/test_wrappers.py` and dropped `ENV_ID`. The 7 tests still pass.
+
