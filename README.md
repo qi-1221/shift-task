@@ -51,11 +51,34 @@ Every run uses `device="cpu"`.
 
 ## Time per stage
 
-_TODO: fill in from `results/timings/stages.json` after the full run (step 5)._
+Wall-clock times for the full `uv run shift-task` run (9 runs × 50,000 steps, one after another,
+CPU only), taken from `results/timings/stages.json`:
+
+| Stage | Wall-clock time |
+|---|---|
+| train | 73 min 30 s |
+| evaluate | 13.6 s |
+| table | 5 ms |
+| plot | 0.3 s |
+| **total** | **73 min 44 s** |
+
+Training time per run, from `results/timings/train_{variant}_seed{seed}.json`:
+
+| Variant | Seed 0 | Seed 1 | Seed 2 | Mean |
+|---|---|---|---|---|
+| `full` | 7 min 26 s | 8 min 38 s | 7 min 34 s | 7 min 52 s |
+| `no_vel` | 7 min 19 s | 7 min 42 s | 8 min 47 s | 7 min 56 s |
+| `stack` | 8 min 44 s | 9 min 19 s | 8 min 01 s | 8 min 41 s |
 
 ## Time spent and next steps
 
-_TODO (owner): roughly how many hours this took, and what I'd do with one more day._
+I spent roughly 3 hours on this.
+With one more day I would:
+
+- Train with 5 to 10 seeds instead of 3, so one unusual run doesn't move the average so much.
+- Add some noise to the observations to see how well frame stacking holds up with noisy sensors,
+  which is closer to a real microgrid.
+- Compare SAC with a simple hand-written swing-up controller
 
 ## Repository
 
