@@ -34,3 +34,18 @@ entries for hand-in, with at least one where the agent was wrong (marked ⚠).
 - **Got:** A plan for review, then `src/shift_task/wrappers.py` (`FRAME_STACK = 2` with its reason, `no_vel` via `TransformObservation`, `make_env(variant)` with `Monitor`, `ValueError` for unknown variants) and `tests/test_wrappers.py`. All 7 tests passed. It also added extras the plan didn't ask for: `VARIANTS`, `ENV_ID`, an `angle()` helper in `src/` and `test_wrap_range`. When asked, it explained each one and recommended keeping `VARIANTS` and `test_wrap_range` and moving `angle()` into the tests. It ticked step 1 in `PLAN.md`.
 - **Kept/changed:** I put `monitor_file` off to step 2, kept `VARIANTS` and `test_wrap_range`, moved `angle()` to `tests/test_wrappers.py` and dropped `ENV_ID`. The 7 tests still pass.
 
+
+## 5. Step 2: training (Claude Code)
+- **Asked:** "Do steps 2, 3, 4 and 5 of @PLAN.md one at a time. For each step: explain your plan, do it, run its checks, show me the results, then STOP and wait for my OK before starting the next one."
+- **Got:** A plan, then a `monitor_file` argument on `make_env` in `wrappers.py`, plus `train.py` (`SAC("MlpPolicy", env, seed=seed, device="cpu")`, model in `models/`, Monitor CSV in `results/monitor/`, timing JSON in `results/timings/`, `smoke=True` for 2,000 steps in `smoke/` folders). Also `tests/test_train.py`, a smoke test per variant that checks no file outside `smoke/` changed. All 10 tests passed; the smoke runs took 15.3, 15.2 and 23.4 s. It ticked step 2 in `PLAN.md`.
+- **Kept/changed:** Accepted as is ("save the log entry and go to step 3").
+
+## 6. Step 3: final evaluation (Claude Code)
+- **Asked:** "save the log entry and go to step 3"
+- **Got:** `evaluate.py`: our own loop over reset seeds 1000–1019 with deterministic actions, and a random policy whose action space is seeded with `1000+i`. Mean, std (ddof=0) and the 20 returns go to `results/[smoke/]eval/*.json`. It first used a function attribute to seed the action space, then replaced that with a `seed_action_space` flag before running anything. Also `tests/test_evaluate.py`: repeat evaluation is identical for each smoke model, two random runs are identical, and the random mean is within −1,200 ± 250 (band set before the run). All 17 tests passed; the random mean was −1209.9. It ticked step 3 in `PLAN.md`.
+- **Kept/changed:** Accepted as is ("yes start step 4 and also remove asking for permission to add matplotlib form the plan").
+
+## 7. Step 4: table, plot and `uv run shift-task` (Claude Code)
+- **Asked:** "yes start step 4 and also remove asking for permission to add matplotlib form the plan"
+- **Got:** It removed the matplotlib line from `PLAN.md`. It added `report.py` (`eval_table.csv`/`.md`; `learning_curves.png` showing the mean over seeds of a trailing 10-episode moving average with a min–max band, the window stated in the PNG caption), `main` with `--smoke` and per-stage timings in `timings/stages.json`, and `tests/test_report.py`. 20 tests passed; the smoke run took 162.6 s to train and 7.9 s to evaluate. In the first plot render, a line label overlapped the legend, and the console showed `±` as `�`. It found both by looking at the output and fixed them. It ticked step 4 in `PLAN.md`.
+- **Kept/changed:** Accepted as is ("save the log entry").

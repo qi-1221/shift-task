@@ -17,8 +17,11 @@ def no_vel(env: gym.Env) -> gym.Env:
     return TransformObservation(env, lambda obs: obs[:2], new_space)
 
 
-def make_env(variant: str) -> gym.Env:
-    """Build Pendulum-v1 with the observation wrappers for `variant`, wrapped in Monitor."""
+def make_env(variant: str, monitor_file: str | None = None) -> gym.Env:
+    """Build Pendulum-v1 with the observation wrappers for `variant`, wrapped in Monitor.
+
+    `monitor_file`, if given, is where Monitor writes episode returns and lengths (CSV).
+    """
     if variant not in VARIANTS:
         raise ValueError(f"unknown variant {variant!r}; expected one of {VARIANTS}")
     env = gym.make("Pendulum-v1")
@@ -26,4 +29,4 @@ def make_env(variant: str) -> gym.Env:
         env = no_vel(env)
     if variant == "stack":
         env = FrameStackObservation(env, FRAME_STACK)
-    return Monitor(env)
+    return Monitor(env, filename=monitor_file)
