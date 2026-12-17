@@ -49,3 +49,8 @@ entries for hand-in, with at least one where the agent was wrong (marked ⚠).
 - **Asked:** "yes start step 4 and also remove asking for permission to add matplotlib form the plan"
 - **Got:** It removed the matplotlib line from `PLAN.md`. It added `report.py` (`eval_table.csv`/`.md`; `learning_curves.png` showing the mean over seeds of a trailing 10-episode moving average with a min–max band, the window stated in the PNG caption), `main` with `--smoke` and per-stage timings in `timings/stages.json`, and `tests/test_report.py`. 20 tests passed; the smoke run took 162.6 s to train and 7.9 s to evaluate. In the first plot render, a line label overlapped the legend, and the console showed `±` as `�`. It found both by looking at the output and fixed them. It ticked step 4 in `PLAN.md`.
 - **Kept/changed:** Accepted as is ("save the log entry").
+
+## 8. Step 6: README draft (Claude Code)
+- **Asked:** "Okay start on step 6 on writing up the README.md"
+- **Got:** It pointed out that step 5 hadn't run yet, so it left the time-per-stage section as a TODO instead of filling in numbers, and left hours/next steps for me. It wrote `README.md` (two-command setup, variants, pipeline, outputs) and checked it from a fresh clone of `c332bba`: `uv sync --locked`, `uv run shift-task --smoke`, `uv run pytest` (20 passed); the smoke table was identical to the working copy's. Step 6 left unticked.
+- **Kept/changed:** Accepted as is ("yes").
